@@ -1,0 +1,28 @@
+<?php
+define('DB_HOST', 'localhost');
+define('DB_PORT', ''); //PORTA DO POSTGRE
+define('DB_USER', 'postgres'); 
+define('DB_PASSWORD', ''); //SENHA DO POSTGRE
+define('DB_NAME', 'educatechsenai');
+
+try {
+    $dsn = "pgsql:host=" . DB_HOST . ";port=" . DB_PORT . ";dbname=" . DB_NAME;
+
+    $options = [
+        PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+        PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+        PDO::ATTR_EMULATE_PREPARES => false,
+    ];
+
+    $pdo = new PDO($dsn, DB_USER, DB_PASSWORD, $options);
+
+} catch (PDOException $e) {
+    error_log("Erro PDO: " . $e->getMessage());
+    die("Ocorreu um erro ao conectar com o banco de dados PostgreSQL. Verifique as configurações.");
+}
+
+function conectar(){
+    global $pdo;
+    return $pdo;
+}
+?>
